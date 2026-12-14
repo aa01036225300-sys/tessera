@@ -1,0 +1,21 @@
+[package]
+name = "neurocraft_engine"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "neurocraft-engine"
+path = "src/main.rs"
+
+[dependencies]
+neurocraft_protocol = { path = "../protocol" }
+neurocraft_engine_core = { path = "../engine_core" }
+glam.workspace = true
+bytemuck.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+pollster.workspace = true
+image.workspace = true
+serde_json.workspace = true
+log.workspace = true
+env_logger.workspace = true

@@ -1,0 +1,197 @@
+{
+  "world_name": "vanilla_plus",
+  "prompt": "обычный ванильный майнкрафт",
+  "theme_summary": "Vanilla+ Minecraft: чёткий 16×16 пиксель-арт, мягкий AO-свет, дубовая роща, озеро и хижина",
+  "seed": 2026,
+  "graphics": {
+    "mode": "vanilla_plus",
+    "pixel_snap": true,
+    "smooth_terrain": false,
+    "bump_strength": 0.0,
+    "specular_strength": 0.18
+  },
+  "environment": {
+    "sky_zenith": [
+      0.2,
+      0.48,
+      0.92
+    ],
+    "sky_horizon": [
+      0.68,
+      0.84,
+      0.98
+    ],
+    "fog_color": [
+      0.7,
+      0.85,
+      0.98
+    ],
+    "fog_density": 0.003,
+    "sun_dir": [
+      0.48,
+      0.78,
+      0.4
+    ],
+    "sun_color": [
+      1.0,
+      0.97,
+      0.9
+    ],
+    "gravity": 26.0,
+    "time_of_day": 0.28
+  },
+  "custom_blocks": [
+    {
+      "id": 4,
+      "key": "core:sand",
+      "display_name": "Sand",
+      "albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissive": 0.0,
+      "solid": true,
+      "opaque": true,
+      "hardness": 1.5,
+      "top_tex_layer": 5,
+      "side_tex_layer": 5,
+      "bottom_tex_layer": 5,
+      "tex_scale": 1.0,
+      "mesh_kind": {
+        "kind": "terrain_surface"
+      }
+    },
+    {
+      "id": 5,
+      "key": "core:water",
+      "display_name": "Water",
+      "albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.06,
+      "metallic": 0.05,
+      "emissive": 0.0,
+      "solid": false,
+      "opaque": false,
+      "hardness": 1.5,
+      "top_tex_layer": 6,
+      "side_tex_layer": 6,
+      "bottom_tex_layer": 6,
+      "tex_scale": 1.0,
+      "mesh_kind": {
+        "kind": "cube"
+      }
+    },
+    {
+      "id": 6,
+      "key": "core:asphalt",
+      "display_name": "Basalt",
+      "albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.75,
+      "metallic": 0.05,
+      "emissive": 0.0,
+      "solid": true,
+      "opaque": true,
+      "hardness": 1.5,
+      "top_tex_layer": 7,
+      "side_tex_layer": 7,
+      "bottom_tex_layer": 7,
+      "tex_scale": 1.0,
+      "mesh_kind": {
+        "kind": "cube"
+      }
+    },
+    {
+      "id": 8,
+      "key": "core:concrete",
+      "display_name": "Smooth Stone",
+      "albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "emissive": 0.0,
+      "solid": true,
+      "opaque": true,
+      "hardness": 1.5,
+      "top_tex_layer": 9,
+      "side_tex_layer": 9,
+      "bottom_tex_layer": 9,
+      "tex_scale": 1.0,
+      "mesh_kind": {
+        "kind": "cube"
+      }
+    },
+    {
+      "id": 9,
+      "key": "core:glass_tower",
+      "display_name": "Framed Glass",
+      "albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.08,
+      "metallic": 0.2,
+      "emissive": 0.0,
+      "solid": true,
+      "opaque": true,
+      "hardness": 1.5,
+      "top_tex_layer": 10,
+      "side_tex_layer": 10,
+      "bottom_tex_layer": 10,
+      "tex_scale": 1.0,
+      "mesh_kind": {
+        "kind": "cube"
+      }
+    },
+    {
+      "id": 15,
+      "key": "core:warm_window",
+      "display_name": "Glowstone",
+      "albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissive": 1.6,
+      "solid": true,
+      "opaque": true,
+      "hardness": 1.5,
+      "top_tex_layer": 17,
+      "side_tex_layer": 17,
+      "bottom_tex_layer": 17,
+      "tex_scale": 1.0,
+      "mesh_kind": {
+        "kind": "cube"
+      }
+    }
+  ],
+  "custom_textures": [],
+  "custom_meshes": [],
+  "spawn_pos": [
+    -8.5,
+    20.0,
+    -31.5
+  ],
+  "story_hook": "Классический кубический мир. В любой момент попроси ИИ (или нажми G), чтобы превратить игру в другой сеттинг с новыми 3D-мешами и PBR-графикой!"
+}

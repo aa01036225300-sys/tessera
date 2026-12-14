@@ -1,0 +1,8 @@
+/target/
+/native_shots/
+/*.png
+/worlds/*/preview.png
+/resource_packs/*.zip
+__pycache__/
+*.pyc
+/ai_core/checkpoints/*.pt

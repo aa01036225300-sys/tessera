@@ -1,0 +1,14 @@
+[package]
+name = "neurocraft_engine_core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+neurocraft_protocol = { path = "../protocol" }
+glam.workspace = true
+bytemuck.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true
+flate2.workspace = true
+log.workspace = true

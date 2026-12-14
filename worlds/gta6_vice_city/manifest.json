@@ -1,0 +1,95 @@
+{
+  "world_name": "gta6_vice_city",
+  "prompt": "ГТА 6: неоновый город у океана на закате, трасса со спорткарами, пляж с пальмами и небоскрёбами",
+  "theme_summary": "Vice Metropolis: океанское побережье, скоростное шоссе со спорткарами, пляж с пальмами и неоновые небоскрёбы",
+  "seed": 2026,
+  "environment": {
+    "sky_zenith": [
+      0.16,
+      0.18,
+      0.52
+    ],
+    "sky_horizon": [
+      0.96,
+      0.48,
+      0.38
+    ],
+    "fog_color": [
+      0.88,
+      0.46,
+      0.44
+    ],
+    "fog_density": 0.0038,
+    "sun_dir": [
+      -0.62,
+      0.3,
+      -0.42
+    ],
+    "sun_color": [
+      1.0,
+      0.68,
+      0.46
+    ],
+    "gravity": 25.0,
+    "time_of_day": 0.68
+  },
+  "custom_blocks": [
+    {
+      "id": 16,
+      "key": "ai:art_deco_coral",
+      "display_name": "Vice Art-Deco Coral Stucco",
+      "albedo": [
+        0.96,
+        0.58,
+        0.54,
+        1.0
+      ],
+      "roughness": 0.64,
+      "metallic": 0.0,
+      "emissive": 0.0,
+      "solid": true,
+      "opaque": true,
+      "hardness": 1.8
+    },
+    {
+      "id": 17,
+      "key": "ai:miami_teal",
+      "display_name": "Ocean Drive Mint Facade",
+      "albedo": [
+        0.32,
+        0.86,
+        0.78,
+        1.0
+      ],
+      "roughness": 0.52,
+      "metallic": 0.05,
+      "emissive": 0.12,
+      "solid": true,
+      "opaque": true,
+      "hardness": 1.8
+    },
+    {
+      "id": 18,
+      "key": "ai:police_strobe_red",
+      "display_name": "Emergency Strobe Beacon",
+      "albedo": [
+        1.0,
+        0.12,
+        0.16,
+        1.0
+      ],
+      "roughness": 0.1,
+      "metallic": 0.1,
+      "emissive": 3.4,
+      "solid": true,
+      "opaque": true,
+      "hardness": 1.0
+    }
+  ],
+  "spawn_pos": [
+    -10.0,
+    16.0,
+    -22.0
+  ],
+  "story_hook": "Ты на океанской набережной Vice City. Любые действия на улицах отслеживаются ИИ-режиссёром города в реальном времени."
+}

@@ -1,0 +1,25 @@
+[package]
+name = "neurocraft_launcher"
+version.workspace = true
+edition.workspace = true
+default-run = "tessera-launcher"
+
+[[bin]]
+name = "tessera-launcher"
+path = "src/main.rs"
+
+[dependencies]
+neurocraft_protocol = { path = "../protocol" }
+glam.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+pollster.workspace = true
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+flate2.workspace = true
+log.workspace = true
+env_logger.workspace = true
