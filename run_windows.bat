@@ -22,11 +22,18 @@ if not exist "resource_packs" mkdir resource_packs
 if not exist "target\release\tessera-launcher.exe" (
     echo [TESSERA] Первая сборка движка и лаунчера в режиме Release...
     cargo build --release
-    if %errorlevel% neq 0 (
-        echo [ОШИБКА] Сборка завершилась с ошибкой.
+    if errorlevel 1 (
+        echo.
+        echo [ОШИБКА] Сборка завершилась с ошибкой. Смотрите текст выше.
         pause
         exit /b 1
     )
+)
+
+if not exist "target\release\tessera-launcher.exe" (
+    echo [ОШИБКА] Файл target\release\tessera-launcher.exe не найден после сборки.
+    pause
+    exit /b 1
 )
 
 echo [TESSERA] Запуск нативного лаунчера...
