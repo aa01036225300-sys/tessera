@@ -48,7 +48,7 @@ def encode_chunk_rle(voxels: List[int]) -> List[int]:
             run += 1
         else:
             out.append(cur)
-            out.push(run) if hasattr(out, "push") else out.append(run)
+            out.append(run)
             cur = b
             run = 1
     out.append(cur)
