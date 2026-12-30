@@ -66,6 +66,17 @@ def vanilla_plus_graphics() -> Dict[str, Any]:
     }
 
 
+def mars_graphics() -> Dict[str, Any]:
+    """Martian atmosphere: dusty red sky, butterscotch fog, low gravity, harsh sun."""
+    return {
+        "mode": "mars_colony",
+        "pixel_snap": False,
+        "smooth_terrain": True,
+        "bump_strength": 0.45,
+        "specular_strength": 0.35,
+    }
+
+
 def custom_pbr_graphics() -> Dict[str, Any]:
     return {
         "mode": "custom_game_pbr",
@@ -110,7 +121,7 @@ class WorldSynthesizer:
             return self._init_vanilla_plus(world_name, prompt, seed)
 
         if any(k in p_low for k in ("марс", "mars", "космос", "space")):
-            archetype = "mars_colony"
+            return self._init_mars_colony(world_name, prompt, seed)
         else:
             archetype = "vice_metropolis"
 
@@ -168,6 +179,90 @@ class WorldSynthesizer:
             "custom_textures": [],
             "custom_meshes": [],
             "spawn_pos": [-8.5, 20.0, -31.5],
+            "story_hook": story_hook,
+        }
+        return session, manifest
+
+    def _init_mars_colony(
+        self, world_name: str, prompt: str, seed: int
+    ) -> Tuple[ActiveWorldSession, Dict[str, Any]]:
+        gfx = mars_graphics()
+        env = {
+            "sky_zenith": [0.52, 0.30, 0.20],
+            "sky_horizon": [0.95, 0.62, 0.38],
+            "fog_color": [0.85, 0.52, 0.30],
+            "fog_density": 0.0055,
+            "sun_dir": [0.35, 0.72, 0.55],
+            "sun_color": [1.0, 0.82, 0.62],
+            "gravity": 12.0,
+            "time_of_day": 0.55,
+        }
+        theme_summary = "Mars Colony: rust-red regolith, butterscotch sky, 0.38g, habitat domes and solar arrays"
+        story_hook = "Red planet outpost. Build habitats, deploy solar arrays, and survive the thin atmosphere. Low gravity lets you leap across craters."
+
+        # Mars-themed blocks: red regolith, subsurface ice, habitat wall, solar panel, airlock glass
+        reset_blocks = [
+            self._block_def(4, "mars:red_regolith", "Red Regolith", 0.95, 0.02, 0.0, 26, 26, 26, "terrain_surface"),
+            self._block_def(5, "mars:subsurface_ice", "Subsurface Ice", 0.08, 0.0, 0.0, 27, 27, 27, "cube", solid=False, opaque=False),
+            self._block_def(6, "mars:habitat_wall", "Habitat Wall", 0.78, 0.04, 0.0, 21, 21, 21, "cube"),
+            self._block_def(7, "mars:solar_panel", "Solar Array", 0.12, 0.06, 0.95, 22, 22, 22, "cube", solid=False, opaque=False),
+            self._block_def(8, "mars:airlock_glass", "Airlock Glass", 0.35, 0.45, 0.55, 23, 23, 23, "cube", solid=False, opaque=False),
+            self._block_def(9, "mars:dust_dune", "Dust Dune", 0.92, 0.04, 0.0, 24, 24, 24, "terrain_surface"),
+        ]
+
+        # Mars colony entities: rover + habitat dome
+        entities = [
+            {
+                "entity_id": 101,
+                "kind": "vehicle",
+                "name": "Mars Rover (6-wheel)",
+                "position": [-4.0, 12.5, -6.0],
+                "velocity": [0.0, 0.0, 0.0],
+                "yaw": 0.0,
+                "half_extents": [1.1, 0.85, 2.4],
+                "color": [0.85, 0.45, 0.25, 1.0],
+                "behavior_tag": "surface_surveyor",
+                "mesh_id": 10,
+            },
+            {
+                "entity_id": 201,
+                "kind": "structure",
+                "name": "Habitat Dome Alpha",
+                "position": [12.0, 13.0, -14.0],
+                "velocity": [0.0, 0.0, 0.0],
+                "yaw": 0.0,
+                "half_extents": [6.0, 4.5, 6.0],
+                "color": [0.90, 0.85, 0.80, 1.0],
+                "behavior_tag": "life_support_hub",
+                "mesh_id": 11,
+            },
+        ]
+
+        session = ActiveWorldSession(
+            world_name=world_name,
+            prompt=prompt,
+            seed=seed,
+            archetype="mars_colony",
+            graphics=gfx,
+            environment=env,
+            custom_blocks=reset_blocks,
+            custom_textures=[],
+            custom_meshes=[],
+            entities=entities,
+            story_hook=story_hook,
+            theme_summary=theme_summary,
+        )
+        manifest = {
+            "world_name": world_name,
+            "prompt": prompt,
+            "theme_summary": theme_summary,
+            "seed": seed,
+            "graphics": gfx,
+            "environment": env,
+            "custom_blocks": reset_blocks,
+            "custom_textures": [],
+            "custom_meshes": [],
+            "spawn_pos": [-6.0, 15.0, -8.0],
             "story_hook": story_hook,
         }
         return session, manifest
