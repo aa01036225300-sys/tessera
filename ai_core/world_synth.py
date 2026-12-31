@@ -77,6 +77,17 @@ def mars_graphics() -> Dict[str, Any]:
     }
 
 
+def venus_graphics() -> Dict[str, Any]:
+    """Venusian atmosphere: thick yellow-orange sulfuric acid clouds, crushing pressure, 0.9g."""
+    return {
+        "mode": "venus_colony",
+        "pixel_snap": False,
+        "smooth_terrain": True,
+        "bump_strength": 0.3,
+        "specular_strength": 0.15,
+    }
+
+
 def custom_pbr_graphics() -> Dict[str, Any]:
     return {
         "mode": "custom_game_pbr",
@@ -115,11 +126,13 @@ class WorldSynthesizer:
 
         is_vanilla = (not p_low) or any(
             k in p_low for k in ("ванил", "обычн", "vanilla", "classic minecraft", "майнкрафт")
-        ) and not any(k in p_low for k in ("гта", "gta", "киберпанк", "марс", "другую игру"))
+        ) and not any(k in p_low for k in ("гта", "gta", "киберпанк", "марс", "другую игру", "венера", "venus"))
 
         if is_vanilla:
             return self._init_vanilla_plus(world_name, prompt, seed)
 
+        if any(k in p_low for k in ("венера", "venus", "звезда утренняя", "evening star")):
+            return self._init_venus_colony(world_name, prompt, seed)
         if any(k in p_low for k in ("марс", "mars", "космос", "space")):
             return self._init_mars_colony(world_name, prompt, seed)
         else:
@@ -263,6 +276,90 @@ class WorldSynthesizer:
             "custom_textures": [],
             "custom_meshes": [],
             "spawn_pos": [-6.0, 15.0, -8.0],
+            "story_hook": story_hook,
+        }
+        return session, manifest
+
+    def _init_venus_colony(
+        self, world_name: str, prompt: str, seed: int
+    ) -> Tuple[ActiveWorldSession, Dict[str, Any]]:
+        gfx = venus_graphics()
+        env = {
+            "sky_zenith": [0.62, 0.38, 0.18],
+            "sky_horizon": [0.92, 0.55, 0.20],
+            "fog_color": [0.95, 0.62, 0.30],
+            "fog_density": 0.012,
+            "sun_dir": [0.30, 0.70, 0.50],
+            "sun_color": [1.0, 0.88, 0.70],
+            "gravity": 22.0,
+            "time_of_day": 0.45,
+        }
+        theme_summary = "Venus Colony: yellow-orange sulfuric acid clouds, crushing pressure, 0.9g, floating habitat platforms"
+        story_hook = "High-altitude Venus outpost. Floating platforms above the cloud deck, sulfur-resistant materials, extreme pressure habitats."
+
+        # Venus-themed blocks: sulfur-resistant regolith, pressure hull, floating platform, solar reflector, atmospheric processor
+        reset_blocks = [
+            self._block_def(4, "venus:yellow_regolith", "Yellow Regolith", 0.92, 0.04, 0.0, 26, 26, 26, "terrain_surface"),
+            self._block_def(5, "venus:sulfuric_acid", "Sulfuric Acid Pool", 0.08, 0.0, 0.0, 27, 27, 27, "cube", solid=False, opaque=False),
+            self._block_def(6, "venus:pressure_hull", "Pressure Hull", 0.88, 0.06, 0.0, 21, 21, 21, "cube"),
+            self._block_def(7, "venus:solar_reflector", "Solar Reflector", 0.15, 0.02, 0.0, 22, 22, 22, "cube", solid=False, opaque=False),
+            self._block_def(8, "venus:atmosphere_processor", "Atmosphere Processor", 0.70, 0.05, 0.0, 23, 23, 23, "cube", solid=False, opaque=False),
+            self._block_def(9, "venus:cloud_platform", "Cloud Platform", 0.85, 0.03, 0.0, 24, 24, 24, "terrain_surface"),
+        ]
+
+        # Venus colony entities: atmospheric probe + floating habitat
+        entities = [
+            {
+                "entity_id": 101,
+                "kind": "vehicle",
+                "name": "Venus Atmospheric Probe",
+                "position": [-4.0, 15.0, -6.0],
+                "velocity": [0.0, -0.5, 0.0],
+                "yaw": 0.0,
+                "half_extents": [0.9, 0.9, 0.9],
+                "color": [0.95, 0.85, 0.60, 1.0],
+                "behavior_tag": "atmospheric_surveyor",
+                "mesh_id": 10,
+            },
+            {
+                "entity_id": 201,
+                "kind": "structure",
+                "name": "Floating Habitat Gamma",
+                "position": [14.0, 18.0, -12.0],
+                "velocity": [0.0, 0.0, 0.0],
+                "yaw": 0.0,
+                "half_extents": [8.0, 3.0, 8.0],
+                "color": [0.92, 0.80, 0.70, 1.0],
+                "behavior_tag": "cloud_city_habitat",
+                "mesh_id": 11,
+            },
+        ]
+
+        session = ActiveWorldSession(
+            world_name=world_name,
+            prompt=prompt,
+            seed=seed,
+            archetype="venus_colony",
+            graphics=gfx,
+            environment=env,
+            custom_blocks=reset_blocks,
+            custom_textures=[],
+            custom_meshes=[],
+            entities=entities,
+            story_hook=story_hook,
+            theme_summary=theme_summary,
+        )
+        manifest = {
+            "world_name": world_name,
+            "prompt": prompt,
+            "theme_summary": theme_summary,
+            "seed": seed,
+            "graphics": gfx,
+            "environment": env,
+            "custom_blocks": reset_blocks,
+            "custom_textures": [],
+            "custom_meshes": [],
+            "spawn_pos": [-4.0, 20.0, -8.0],
             "story_hook": story_hook,
         }
         return session, manifest
