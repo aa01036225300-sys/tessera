@@ -88,6 +88,17 @@ def venus_graphics() -> Dict[str, Any]:
     }
 
 
+def europa_graphics() -> Dict[str, Any]:
+    """Europan atmosphere: thin ice-covered sky, blue tint, 0.13g, subsurface ocean."""
+    return {
+        "mode": "europa_colony",
+        "pixel_snap": False,
+        "smooth_terrain": True,
+        "bump_strength": 0.25,
+        "specular_strength": 0.5,
+    }
+
+
 def custom_pbr_graphics() -> Dict[str, Any]:
     return {
         "mode": "custom_game_pbr",
@@ -126,13 +137,15 @@ class WorldSynthesizer:
 
         is_vanilla = (not p_low) or any(
             k in p_low for k in ("ванил", "обычн", "vanilla", "classic minecraft", "майнкрафт")
-        ) and not any(k in p_low for k in ("гта", "gta", "киберпанк", "марс", "другую игру", "венера", "venus"))
+        ) and not any(k in p_low for k in ("гта", "gta", "киберпанк", "марс", "другую игру", "венера", "venus", "европа", "europa"))
 
         if is_vanilla:
             return self._init_vanilla_plus(world_name, prompt, seed)
 
         if any(k in p_low for k in ("венера", "venus", "звезда утренняя", "evening star")):
             return self._init_venus_colony(world_name, prompt, seed)
+        if any(k in p_low for k in ("европа", "europa", "ледяная луна", "ice moon")):
+            return self._init_europa_colony(world_name, prompt, seed)
         if any(k in p_low for k in ("марс", "mars", "космос", "space")):
             return self._init_mars_colony(world_name, prompt, seed)
         else:
@@ -360,6 +373,90 @@ class WorldSynthesizer:
             "custom_textures": [],
             "custom_meshes": [],
             "spawn_pos": [-4.0, 20.0, -8.0],
+            "story_hook": story_hook,
+        }
+        return session, manifest
+
+    def _init_europa_colony(
+        self, world_name: str, prompt: str, seed: int
+    ) -> Tuple[ActiveWorldSession, Dict[str, Any]]:
+        gfx = europa_graphics()
+        env = {
+            "sky_zenith": [0.10, 0.30, 0.60],
+            "sky_horizon": [0.20, 0.40, 0.80],
+            "fog_color": [0.80, 0.90, 1.00],
+            "fog_density": 0.008,
+            "sun_dir": [0.25, 0.65, 0.55],
+            "sun_color": [1.0, 0.90, 0.95],
+            "gravity": 3.2,
+            "time_of_day": 0.35,
+        }
+        theme_summary = "Europa Colony: thin ice-covered sky, blue tint, 0.13g, subsurface ocean habitats"
+        story_hook = "Ice moon outpost. Drill through the ice crust to reach the subsurface ocean. Low gravity, radiation-shielded habitats."
+
+        # Europa-themed blocks: ice crust, subsurface ocean, radiation shield, hydroponic farm, drill head
+        reset_blocks = [
+            self._block_def(4, "europa:ice_crust", "Ice Crust", 0.85, 0.02, 0.0, 26, 26, 26, "terrain_surface"),
+            self._block_def(5, "europa:subsurface_ocean", "Subsurface Ocean", 0.05, 0.0, 0.0, 27, 27, 27, "cube", solid=False, opaque=False),
+            self._block_def(6, "europa:radiation_shield", "Radiation Shield", 0.90, 0.05, 0.0, 21, 21, 21, "cube"),
+            self._block_def(7, "europa:hydroponic_farm", "Hydroponic Farm", 0.40, 0.10, 0.0, 22, 22, 22, "cube", solid=False, opaque=False),
+            self._block_def(8, "europa:drill_head", "Ice Drill Head", 0.95, 0.04, 0.0, 23, 23, 23, "cube", solid=False, opaque=False),
+            self._block_def(9, "europa:frost_fog", "Frost Fog", 0.70, 0.06, 0.0, 24, 24, 24, "terrain_surface"),
+        ]
+
+        # Europa colony entities: ice drill + ocean habitat
+        entities = [
+            {
+                "entity_id": 101,
+                "kind": "vehicle",
+                "name": "Europa Ice Drill",
+                "position": [-4.0, 14.0, -6.0],
+                "velocity": [0.0, 0.0, 0.0],
+                "yaw": 0.0,
+                "half_extents": [0.8, 0.8, 1.2],
+                "color": [0.80, 0.85, 0.90, 1.0],
+                "behavior_tag": "ice_drilling",
+                "mesh_id": 10,
+            },
+            {
+                "entity_id": 201,
+                "kind": "structure",
+                "name": "Ocean Habitat Alpha",
+                "position": [12.0, 13.0, -14.0],
+                "velocity": [0.0, 0.0, 0.0],
+                "yaw": 0.0,
+                "half_extents": [6.0, 4.0, 6.0],
+                "color": [0.70, 0.80, 0.95, 1.0],
+                "behavior_tag": "ocean_research",
+                "mesh_id": 11,
+            },
+        ]
+
+        session = ActiveWorldSession(
+            world_name=world_name,
+            prompt=prompt,
+            seed=seed,
+            archetype="europa_colony",
+            graphics=gfx,
+            environment=env,
+            custom_blocks=reset_blocks,
+            custom_textures=[],
+            custom_meshes=[],
+            entities=entities,
+            story_hook=story_hook,
+            theme_summary=theme_summary,
+        )
+        manifest = {
+            "world_name": world_name,
+            "prompt": prompt,
+            "theme_summary": theme_summary,
+            "seed": seed,
+            "graphics": gfx,
+            "environment": env,
+            "custom_blocks": reset_blocks,
+            "custom_textures": [],
+            "custom_meshes": [],
+            "spawn_pos": [-4.0, 18.0, -8.0],
             "story_hook": story_hook,
         }
         return session, manifest
